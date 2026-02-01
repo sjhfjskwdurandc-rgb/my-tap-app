@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { text-align: center; font-family: sans-serif; background: #1c1c1c; color: #fff; padding-top: 50px; }
+        .coin { width: 200px; cursor: pointer; border-radius: 50%; box-shadow: 0 0 20px #f39c12; }
+        .coin:active { transform: scale(0.95); }
+        button { background: #f39c12; border: none; padding: 10px 20px; color: white; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Счёт: <span id="score">0</span></h1>
+    <img src="https://img.icons8.com/color/512/bitcoin--v1.png" class="coin" onclick="tap()">
+    <br><br>
+    <button onclick="sendResult()">ОТПРАВИТЬ БОТУ</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        let score = 0;
+        tg.expand();
+
+        function tap() {
+            score++;
+            document.getElementById("score").innerText = score;
+            tg.HapticFeedback.impactOccurred('medium'); // Вибрация при тапе!
+        }
+
+        function sendResult() {
+            tg.sendData("Я набрал " + score + " очков!");
+        }
+    </script>
+</body>
+</html>
